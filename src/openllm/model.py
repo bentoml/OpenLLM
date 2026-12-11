@@ -31,7 +31,7 @@ def list_model(
   if verbose:
     VERBOSE_LEVEL.set(20)
 
-  if repo is None:
+  if repo is None and (tag is None or '/' not in tag):
     repo = load_config().default_repo
 
   bentos = list_bento(tag=tag, repo_name=repo)
@@ -82,9 +82,7 @@ def ensure_bento(
   target: typing.Optional[DeploymentTarget] = None,
   repo_name: typing.Optional[str] = None,
 ) -> BentoInfo:
-  if repo_name is None:
-    from openllm.common import load_config
-
+  if repo_name is None and '/' not in model:
     repo_name = load_config().default_repo
 
   bentos = list_bento(model, repo_name=repo_name)
